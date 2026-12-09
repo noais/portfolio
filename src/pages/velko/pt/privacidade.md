@@ -104,9 +104,9 @@ Cada um destes prestadores trata dados por nossa conta para prestar o serviço:
   - Notificações para telemóveis Android através do Firebase Cloud Messaging.
   - Mapas e pesquisa por localização aproximada na app Android (Google Maps SDK e serviços Google Play).
 - **O nosso prestador de envio de emails**: códigos de início de sessão e emails do serviço.
-- **InvoiceXpress** (Portugal): emite as faturas e notas de crédito da Velko pelas suas taxas e envia-lhas por email. Uma fatura inclui os seus dados de faturação, se os indicou, ou "Consumidor Final", se não os indicou, e a InvoiceXpress recebe o seu email para a enviar.
+- **Faturação.** A Velko emite as faturas e notas de crédito das suas taxas no serviço de faturação da própria Autoridade Tributária (Portal das Finanças) e envia-lhas por email. Quando o volume o justificar, passará a emiti-las através da **InvoiceXpress** (Portugal), software de faturação certificado; esta política indicá-lo-á. Uma fatura inclui os seus dados de faturação, se os indicou, ou "Consumidor Final", se não os indicou. A Autoridade Tributária recebe sempre todas as faturas, como a lei portuguesa exige.
 
-O **contabilista** da Velko recebe as faturas da InvoiceXpress para manter a contabilidade da Velko, sujeito ao seu dever profissional de sigilo. O **serviço VIES da Comissão Europeia** e a autoridade tributária do país da empresa recebem o número de IVA de uma empresa da UE quando o verificamos.
+O **contabilista** da Velko recebe as faturas para manter a contabilidade da Velko, sujeito ao seu dever profissional de sigilo. O **serviço VIES da Comissão Europeia** e a autoridade tributária do país da empresa recebem o número de IVA de uma empresa da UE quando o verificamos.
 
 A **Stripe** processa os pagamentos dos alugueres (Multibanco, MB WAY e cartão), as cauções e os pagamentos aos proprietários. Na verificação de identidade dos proprietários (registo no Stripe Connect), na prevenção de fraude e nas suas próprias obrigações legais, a Stripe é **responsável pelo tratamento independente**, e não subcontratante da Velko. Veja a [Política de Privacidade da Stripe](https://stripe.com/privacy) e, para proprietários, o [Contrato de Conta Conectada da Stripe](https://stripe.com/legal/connect-account).
 
