@@ -11,7 +11,8 @@
 // Any VAT due on the fee is included in it, and Stripe's processing fees are
 // paid by Velko out of it. The fee has a minimum that covers Velko's costs, so
 // the percentage alone applies only from about €134 at 8% (€74 at 10%, €52 at 12%).
-// Every fee also carries a €0.50 cost-fund contribution (cost_fund_contribution_minor).
+// Every fee also carries a €1.00 cost-fund contribution (cost_fund_contribution_minor):
+// reversed payments and the invoicing software, so neither ever costs Velko money.
 // Examples here and in the Terms come from _shared/commission.ts with production's
 // app_config, checked on 9 December 2026.
 
@@ -55,8 +56,8 @@ export const existingBookingSummary = 'Already-confirmed bookings keep their ori
 /** Worked example used on every tier card: high enough that no tier's minimum applies. */
 export const exampleRentalPrice = 200;
 
-/** €0.50 towards reversed-payment costs, inside every renter-paid fee (Terms, section 6). */
-export const costFundContribution = 0.5;
+/** €1.00 towards reversed payments and invoicing, inside every renter-paid fee (Terms, section 6). */
+export const costFundContribution = 1;
 
 export const formatEuro = (amount: number) =>
   `€${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
@@ -135,7 +136,7 @@ export const pricingFaqs: PricingFaq[] = [
   {
     id: 'commission',
     q: 'How much is the service fee, and which tier am I on?',
-    a: `You receive the full price you set, and the renter pays Velko’s service fee on top. The rate depends on your tier: every owner starts as a Standard Partner, at ${standardTier.percent}%. Volume Partners are at ${volumeTier.percent}% and Founding Partners at ${foundingTier.percent}%, both by approval. Every fee also includes €0.50 towards the costs of reversed payments, and has a minimum that covers what the rental costs Velko, so it is a higher share on small rentals: €6.60 on a €50 rental, whatever the tier. On a ${formatEuro(exampleRentalPrice)} rental you receive ${formatEuro(exampleRentalPrice)} on every tier, and the renter pays ${formatEuro(renterPays(standardTier))}, ${formatEuro(renterPays(volumeTier))} or ${formatEuro(renterPays(foundingTier))}. ${currentRateNote} What you’ll receive and what the renter will pay are shown before you publish a listing and on every booking.`,
+    a: `You receive the full price you set, and the renter pays Velko’s service fee on top. The rate depends on your tier: every owner starts as a Standard Partner, at ${standardTier.percent}%. Volume Partners are at ${volumeTier.percent}% and Founding Partners at ${foundingTier.percent}%, both by approval. Every fee also includes €1.00 towards the costs of reversed payments and invoicing, and has a minimum that covers what the rental costs Velko, so it is a higher share on small rentals: €7.10 on a €50 rental, whatever the tier. On a ${formatEuro(exampleRentalPrice)} rental you receive ${formatEuro(exampleRentalPrice)} on every tier, and the renter pays ${formatEuro(renterPays(standardTier))}, ${formatEuro(renterPays(volumeTier))} or ${formatEuro(renterPays(foundingTier))}. ${currentRateNote} What you’ll receive and what the renter will pay are shown before you publish a listing and on every booking.`,
   },
   {
     id: 'free-listing',

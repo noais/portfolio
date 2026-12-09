@@ -17,7 +17,7 @@ alternate:
   when these Terms apply (docs/DEPLOYMENT_RUNBOOK.md).
   Fee examples come from _shared/commission.ts with production's app_config
   (card 4% + €0.25, payout 0.25% + €0.10, €2 account month, €0.20 margin,
-  23% VAT, €3.50 floor, €0.50 cost contribution), checked on 9 December 2026.
+  23% VAT, €3.50 floor, €1.00 cost contribution), checked on 9 December 2026.
 -->
 
 <div class="notice">
@@ -103,10 +103,10 @@ On request, Velko gives the Digital Services Coordinator and the European Commis
 
 <a id="owner-fees"></a>
 
-- **How the service fee is worked out.** It is a percentage of the owner's price, or, if that is lower, the smallest fee that covers what handling that rental costs Velko (the payment provider's card and payout fees, and the VAT in the fee), and never less than €3.50. **Every service fee also includes €0.50 towards Velko's costs of handling reversed payments.** That €0.50 is the same however you pay, and is returned with the fee if the rental is refunded in full.
+- **How the service fee is worked out.** It is a percentage of the owner's price, or, if that is lower, the smallest fee that covers what handling that rental costs Velko (the payment provider's card and payout fees, and the VAT in the fee), and never less than €3.50. **Every service fee also includes €1.00 towards Velko's costs of handling reversed payments and of issuing invoices.** That €1.00 is the same however you pay, and is returned with the fee if the rental is refunded in full.
   - **Today, the percentage is 8% for every owner.**
   - Velko plans to move to partner tiers: **Standard Partner, 12%** (every owner unless another tier applies); **Volume Partner, 10%**, for rental businesses, schools, clubs and frequent owners that Velko approves; and **Founding Partner, 8%**, for eligible early partners under the published Founding Partner programme terms. Velko will announce in the app at least 15 days before the tiers start.
-  - Examples at 8%: on a €50 rental the fee is €6.60 (the minimum applies); on a €200 rental it is €16.50. The minimum stops applying at about €134 at 8%, €74 at 10% and €52 at 12%. The app always shows the exact fee before you book.
+  - Examples at 8%: on a €50 rental the fee is €7.10 (the minimum applies); on a €200 rental it is €17.00. The minimum stops applying at about €134 at 8%, €74 at 10% and €52 at 12%. The app always shows the exact fee before you book.
 - Listing is free. **Owners** receive the full price they set for each rental that goes ahead; Velko takes nothing from it. The amount the owner will receive, and what the renter will pay, are shown before a listing is published and on every booking request before the owner accepts it. A booking keeps the amounts it was made at, even if the owner's tier or the rates change later.
 - Velko pays the payment processing costs out of its fee. If a rental is refunded, Velko returns its fee too, but the payment provider doesn't return its payment fee: who bears it is set out in section 7. Velko gives owners notice of any change to the rates, as the law requires.
 - **Invoices.** Velko issues an invoice-receipt for its service fee for each booking, dated the day you pay, and emails it to you. It is made out to "Consumidor Final" unless you add your tax number (NIF) in Profile before paying; a business must add its tax number, name and address. An EU business with a valid VAT number is invoiced without Portuguese VAT (reverse charge). If a refund or a reversed payment gives back some or all of the fee, Velko issues a credit note for that part. Velko doesn't invoice the rental itself: it is between the owner and the renter. A business owner gives the renter their own invoice for it; ask them if you need one.

@@ -106,9 +106,9 @@ Each of these providers processes data for us to run the service:
   - Push notifications to Android phones through Firebase Cloud Messaging.
   - Maps and approximate location search in the Android app (Google Maps SDK and Google Play services).
 - **Our email delivery provider**: sign-in codes and service emails.
-- **InvoiceXpress** (Portugal): issues Velko's invoices and credit notes for its fees and emails them to you. An invoice carries your billing details if you gave them, or "Consumidor Final" if you didn't, and InvoiceXpress receives your email address to send it.
+- **Invoicing.** Velko issues the invoices and credit notes for its fees in the Portuguese Tax Authority's own invoicing service (Portal das Finanças), and emails them to you. When volume makes it worthwhile, Velko will issue them through **InvoiceXpress** (Portugal), certified invoicing software, instead; this policy will say so. An invoice carries your billing details if you gave them, or "Consumidor Final" if you didn't. The Tax Authority receives every invoice in any case, as Portuguese law requires.
 
-Velko's **accountant** receives the invoices from InvoiceXpress to keep Velko's accounts, under their professional duty of confidentiality. The **European Commission's VIES service** and the tax authority of the business's country receive an EU business's VAT number when we check it.
+Velko's **accountant** receives the invoices to keep Velko's accounts, under their professional duty of confidentiality. The **European Commission's VIES service** and the tax authority of the business's country receive an EU business's VAT number when we check it.
 
 **Stripe** processes rental payments (Multibanco, MB WAY and card), deposits and owner payouts. For identity checks of owners (Stripe Connect onboarding), fraud prevention and its own legal obligations, Stripe is an **independent controller**, not a processor for us. See [Stripe's Privacy Policy](https://stripe.com/privacy) and, for owners, the [Stripe Connected Account Agreement](https://stripe.com/legal/connect-account).
 
