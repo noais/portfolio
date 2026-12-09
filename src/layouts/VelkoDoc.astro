@@ -9,16 +9,27 @@ interface Props {
   description: string;
   heading: string;
   lastUpdated?: string;
+  /** 'pt' renders the nav, footer and dates in European Portuguese. */
+  lang?: 'en' | 'pt';
+  /** The same document in the other language, shown as a link under the title. */
+  alternate?: { href: string; label: string };
 }
 
-const { title, description, heading, lastUpdated } = Astro.props;
+const { title, description, heading, lastUpdated, lang = 'en', alternate } = Astro.props;
+const pt = lang === 'pt';
+const t = pt
+  ? { support: 'Apoio', privacy: 'Privacidade', terms: 'Termos', del: 'Apagar conta', a11y: 'Acessibilidade', portfolio: 'Portfólio', updated: 'Última atualização:' }
+  : { support: 'Support', privacy: 'Privacy', terms: 'Terms', del: 'Delete account', a11y: 'Accessibility', portfolio: 'Portfolio', updated: 'Last updated' };
+const privacyHref = pt ? '/velko/pt/privacidade/' : '/velko/privacy/';
+const termsHref = pt ? '/velko/pt/termos/' : '/velko/terms/';
 ---
 
 <Layout
   title={title}
   description={description}
   siteName="Velko"
-  locale="en_GB"
+  locale={pt ? 'pt_PT' : 'en_GB'}
+  lang={pt ? 'pt-PT' : 'en'}
   ogImage="/velko/og.png"
   ogImageAlt="Velko — rent water sports gear from local riders, schools and shops"
   twitterCard="summary_large_image"
@@ -31,8 +42,8 @@ const { title, description, heading, lastUpdated } = Astro.props;
     <a href="/" class="nav-logo">DF</a>
     <ul class="nav-links">
       <li><a href="/velko/">Velko</a></li>
-      <li><a href="/velko/support/">Support</a></li>
-      <li><a href="/">Portfolio</a></li>
+      <li><a href="/velko/support/">{t.support}</a></li>
+      <li><a href="/">{t.portfolio}</a></li>
     </ul>
   </nav>
 </header>
@@ -41,7 +52,8 @@ const { title, description, heading, lastUpdated } = Astro.props;
   <div class="doc-inner">
     <span class="eyebrow">Velko</span>
     <h1 class="doc-title">{heading}</h1>
-    {lastUpdated && <p class="doc-meta">Last updated {lastUpdated}</p>}
+    {lastUpdated && <p class="doc-meta">{t.updated} {lastUpdated}</p>}
+    {alternate && <p class="doc-alt"><a href={alternate.href} hreflang={pt ? 'en' : 'pt-PT'}>{alternate.label}</a></p>}
     <slot />
   </div>
 </main>
@@ -50,19 +62,19 @@ const { title, description, heading, lastUpdated } = Astro.props;
   <p class="footer-links">
     <a href="/velko/">Velko</a>
     <span aria-hidden="true">·</span>
-    <a href="/velko/support/">Support</a>
+    <a href="/velko/support/">{t.support}</a>
     <span aria-hidden="true">·</span>
-    <a href="/velko/privacy/">Privacy</a>
+    <a href={privacyHref}>{t.privacy}</a>
     <span aria-hidden="true">·</span>
-    <a href="/velko/terms/">Terms</a>
+    <a href={termsHref}>{t.terms}</a>
     <span aria-hidden="true">·</span>
-    <a href="/velko/delete-account/">Delete account</a>
+    <a href="/velko/delete-account/">{t.del}</a>
     <span aria-hidden="true">·</span>
-    <a href="/velko/accessibility/">Accessibility</a>
+    <a href="/velko/accessibility/">{t.a11y}</a>
     <span aria-hidden="true">·</span>
     <a href={complaintsBookUrl}>Livro de Reclamações</a>
     <span aria-hidden="true">·</span>
-    <a href="/">Portfolio</a>
+    <a href="/">{t.portfolio}</a>
   </p>
   <p>{velkoOperator.name} · NIPC {velkoOperator.nipc} · {velkoOperator.address} · <span id="year"></span></p>
   <script>document.getElementById('year').textContent = new Date().getFullYear().toString();</script>
@@ -207,6 +219,32 @@ const { title, description, heading, lastUpdated } = Astro.props;
   border-radius: 50%;
   background: var(--accent);
 }
+/* Markdown documents (VelkoDocMd): same look as .doc-list, plus tables. */
+.doc-alt { margin: -0.5rem 0 2rem !important; font-size: 0.875rem !important; }
+.doc-prose ul, .doc-prose ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+.doc-prose li { font-size: 0.9375rem; line-height: 1.6; color: rgba(237,233,226,0.65); margin: 0.45rem 0; }
+.doc-prose li::marker { color: var(--accent); }
+.doc-prose li > p { margin: 0.45rem 0; }
+.doc-prose strong { color: var(--ink); font-weight: 600; }
+.doc-prose .notice {
+  padding: 1rem 1.25rem;
+  margin: 0 0 2rem;
+  border: 1px solid rgba(214,247,107,0.35);
+  border-radius: 0.75rem;
+  background: rgba(214,247,107,0.06);
+}
+.doc-prose .notice p { margin: 0; color: rgba(237,233,226,0.8); }
+.doc-prose .table-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+.doc-prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.doc-prose th, .doc-prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid rgba(237,233,226,0.08);
+  color: rgba(237,233,226,0.65);
+  line-height: 1.5;
+}
+.doc-prose th { color: var(--ink); font-weight: 600; }
 .doc-note {
   margin-top: 3.5rem !important;
   padding-top: 2rem;

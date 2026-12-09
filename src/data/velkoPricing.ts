@@ -10,7 +10,10 @@
 //
 // Any VAT due on the fee is included in it, and Stripe's processing fees are
 // paid by Velko out of it. The fee has a minimum that covers Velko's costs, so
-// the percentage is the plain rate only from about €90.
+// the percentage alone applies only from about €134 at 8% (€74 at 10%, €52 at 12%).
+// Every fee also carries a €0.50 cost-fund contribution (cost_fund_contribution_minor).
+// Examples here and in the Terms come from _shared/commission.ts with production's
+// app_config, checked on 9 December 2026.
 
 import { velkoOperator } from './velkoOperator';
 
@@ -49,15 +52,22 @@ export const foundingApplicationsSummary = foundingApplicationsOpen
   : 'Founding Partner applications are closed. Existing Founding Partners retain their eligibility; new owners default to Standard.';
 export const existingBookingSummary = 'Already-confirmed bookings keep their original amounts. The new rates apply to future bookings after activation.';
 
-/** Worked example used on every tier card. */
-export const exampleRentalPrice = 100;
+/** Worked example used on every tier card: high enough that no tier's minimum applies. */
+export const exampleRentalPrice = 200;
+
+/** €0.50 towards reversed-payment costs, inside every renter-paid fee (Terms, section 6). */
+export const costFundContribution = 0.5;
 
 export const formatEuro = (amount: number) =>
   `€${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
 
-/** What the renter pays at a price where the plain percentage applies (about €90 and up). */
+/** Velko's fee at a price where the plain percentage applies (from about €134 at 8%). */
+export const serviceFee = (tier: CommissionTier, price = exampleRentalPrice) =>
+  Math.round(price * tier.percent) / 100 + costFundContribution;
+
+/** What the renter pays at a price where the plain percentage applies. */
 export const renterPays = (tier: CommissionTier, price = exampleRentalPrice) =>
-  Math.round(price * (100 + tier.percent)) / 100;
+  Math.round((price + serviceFee(tier, price)) * 100) / 100;
 
 export const standardTier: CommissionTier = {
   code: 'standard',
@@ -125,7 +135,7 @@ export const pricingFaqs: PricingFaq[] = [
   {
     id: 'commission',
     q: 'How much is the service fee, and which tier am I on?',
-    a: `You receive the full price you set, and the renter pays Velko’s service fee on top. The rate depends on your tier: every owner starts as a Standard Partner, at ${standardTier.percent}%. Volume Partners are at ${volumeTier.percent}% and Founding Partners at ${foundingTier.percent}%, both by approval. The fee has a minimum that covers Velko’s costs, so it is a higher share on small rentals, for example €5.50 on a €50 rental at the ${foundingTier.percent}% rate. On a ${formatEuro(exampleRentalPrice)} rental you receive ${formatEuro(exampleRentalPrice)} on every tier, and the renter pays ${formatEuro(renterPays(standardTier))}, ${formatEuro(renterPays(volumeTier))} or ${formatEuro(renterPays(foundingTier))}. What you’ll receive and what the renter will pay are shown before you publish a listing and on every booking.`,
+    a: `You receive the full price you set, and the renter pays Velko’s service fee on top. The rate depends on your tier: every owner starts as a Standard Partner, at ${standardTier.percent}%. Volume Partners are at ${volumeTier.percent}% and Founding Partners at ${foundingTier.percent}%, both by approval. Every fee also includes €0.50 towards the costs of reversed payments, and has a minimum that covers what the rental costs Velko, so it is a higher share on small rentals: €6.60 on a €50 rental, whatever the tier. On a ${formatEuro(exampleRentalPrice)} rental you receive ${formatEuro(exampleRentalPrice)} on every tier, and the renter pays ${formatEuro(renterPays(standardTier))}, ${formatEuro(renterPays(volumeTier))} or ${formatEuro(renterPays(foundingTier))}. ${currentRateNote} What you’ll receive and what the renter will pay are shown before you publish a listing and on every booking.`,
   },
   {
     id: 'free-listing',
@@ -135,22 +145,22 @@ export const pricingFaqs: PricingFaq[] = [
   {
     id: 'when-charged',
     q: 'When is the service fee charged?',
-    a: 'Only when a rental goes ahead. The renter’s card is authorised for the total, service fee included, when they send a request, and charged when you accept it. Nothing is deducted from your price. If the rental is refunded, Velko returns its fee too.',
+    a: 'Only when a rental goes ahead. Nothing is charged while you decide on a request; the renter pays the total, service fee included, once you accept. Nothing is deducted from your price. If the rental is refunded in full, Velko returns its fee too.',
   },
   {
     id: 'payouts',
     q: 'How and when do I get paid?',
-    a: 'Through Stripe Connect. Set up payouts in Profile → Payments & payouts; you need this before you can accept a booking. The price you set is paid to your Stripe account once the gear has been handed over (pickup confirmed in the app), and Stripe pays it out to your bank on Stripe’s payout schedule. Velko pays Stripe’s card processing fees on a rental out of its service fee.',
+    a: 'Through Stripe Connect. Set up payouts in Profile → Payments & payouts; you need this before you can accept a booking. The price you set is paid to your Stripe account once you’ve handed the gear over in the app, and Stripe pays it out to your bank on Stripe’s payout schedule. Velko pays Stripe’s card processing fees on a rental out of its service fee.',
   },
   {
     id: 'cancellations',
     q: 'What happens if a rental is cancelled or refunded?',
-    a: 'A renter can cancel a request for free before you accept it. After you accept, they can cancel until 48 hours before pickup and are refunded less the card payment fee, which the payment provider doesn’t return (for example €1.00 on a €50 rental paid by a European card); after that, there’s no refund. If you cancel an accepted booking, the renter always gets a full refund, and you first pay by card the payment fee that refund costs (for example €1.30 on a €50 rental). The app shows the amount before anyone confirms.',
+    a: 'A renter can cancel a request for free before you accept it. After you accept, they can cancel until 48 hours before pickup and get back everything they paid, service fee included, less the payment fee the provider doesn’t return and the VAT on it (for example €1.23 when the provider kept €1.00); after that, there’s no refund. If you cancel an accepted booking, the renter always gets a full refund, and once they’ve paid, you first pay by card the payment fee that refund costs, with VAT (for example €1.63 when the refund cost €1.00). The app shows the amount before anyone confirms.',
   },
   {
     id: 'renter-fees',
     q: 'What do renters pay?',
-    a: 'The price they see. Every price in the app already includes Velko’s service fee, and checkout shows it as its own line, so nothing is added at the end. If a listing has a deposit, it is held on the renter’s card, not charged, unless there is a damage claim.',
+    a: 'The price they see. Every price in the app already includes Velko’s service fee, and checkout shows it as its own line, so nothing is added at the end. A deposit is shown separately: either held on the renter’s card through Velko (the hold is a little more than the deposit, to cover the costs of using it) or taken by the owner at pickup, as the listing says.',
   },
   {
     id: 'become-partner',
