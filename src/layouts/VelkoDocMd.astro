@@ -1,0 +1,12 @@
+---
+// Wraps a Markdown page (layout: in its frontmatter) in VelkoDoc. The Terms and
+// Privacy Policy are Markdown so they can be kept in step with the drafts in
+// velko-server/docs/legal/ by copying text, not re-typing HTML.
+import VelkoDoc from './VelkoDoc.astro';
+
+const { frontmatter } = Astro.props;
+const { title, description, heading, lastUpdated, lang, alternate } = frontmatter;
+---
+<VelkoDoc title={title} description={description} heading={heading} lastUpdated={lastUpdated} lang={lang} alternate={alternate}>
+  <div class="doc-prose"><slot /></div>
+</VelkoDoc>

@@ -8,15 +8,15 @@ const supportMail = `mailto:${velkoOperator.email}?subject=${encodeURIComponent(
 const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: 'How does booking work?',
-    a: 'Pick your dates and send a request. Your card is authorised for the rental price but not charged. The owner has 72 hours to accept. If they accept, you are charged and the exact pickup point unlocks in your rental. If they decline or don’t answer, the authorisation is released and you pay nothing.',
+    a: 'Pick your dates and send a request. You aren’t charged while the owner decides; they have up to 72 hours. Once they accept and your payment has gone through, the booking is confirmed and the exact pickup point unlocks in your rental. If they decline or don’t answer, you pay nothing. The app always shows what happens next and by when.',
   },
   {
-    q: 'Are there any fees for renters?',
-    a: 'No. You pay the rental price shown before you book, with no service fee on top. Velko’s commission is paid by the owner out of the price, so nothing is added for you.',
+    q: 'Is there a fee for renters?',
+    a: 'Yes, Velko’s service fee, and it’s already included in every price you see. Checkout shows it as its own line, and nothing else is added at the end. If you cancel a paid booking in time, the payment fee (with its VAT) is kept back from your refund; checkout shows the most it can be before you book.',
   },
   {
     q: 'How does the deposit work?',
-    a: 'If a listing has a deposit, a hold for that amount is placed on your card from about 24 hours before pickup. It is not a charge. It is released when the owner confirms the gear came back as expected, or automatically 24 hours after the return if the owner doesn’t make a claim. For rentals longer than about 5 days, the hold is renewed before it expires, so you may briefly see a new hold replace the old one. If the hold can’t be placed, update your card before pickup.',
+    a: 'A listing shows whether it has a deposit and how it’s taken. Some owners take it themselves at pickup; Velko has no part in that one. If the deposit is held in the app, a hold is placed on your card from about 24 hours before pickup. It is not a charge. The hold is a little more than the deposit, because it also covers the costs of using it (for example €126 for a €100 deposit); the app shows the amount before you book. It is released when the owner confirms the gear came back as expected, or automatically 24 hours after the return if the owner doesn’t make a claim. For rentals longer than about 5 days, the hold is renewed before it expires, so you may briefly see a new hold replace the old one. If the hold can’t be placed, update your card before pickup.',
   },
   {
     q: 'Can I cancel?',
@@ -28,13 +28,13 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: 'The gear came back damaged. What happens?',
-    a: 'As the owner, open a claim from the rental before you confirm the return: describe what happened and how much of the deposit you’re asking for. The renter has 48 hours to accept or dispute it. If they accept, that amount goes to you and the rest of the hold is released. If they dispute it or don’t answer, the deposit stays on hold while Velko reviews the handover photos and your messages, then decides how much goes to the owner and releases the rest. Both of you are told the outcome and the reasons in the rental’s conversation, and either of you can ask for a review within 14 days.',
+    a: 'For a deposit held in the app: as the owner, open a claim from the rental before you confirm the return: describe what happened and how much of the deposit you’re asking for. The renter has 48 hours to accept or dispute it. If they accept, that amount goes to you and the rest of the hold is released. If they dispute it or don’t answer, the deposit stays on hold while Velko reviews the handover photos and your messages, then decides how much goes to the owner and releases the rest. Both of you are told the outcome and the reasons in the rental’s conversation, and either of you can ask for a review within 14 days.',
   },
   {
     q: 'How do I get paid for lending gear?',
-    a: 'Go to Profile → Payments & payouts and set up payouts with Stripe. You need this before you can accept a booking. Your share of each rental is paid to your Stripe account when you accept the booking, and Stripe pays it out to your bank on Stripe’s payout schedule. Velko’s commission and the amount you’ll receive are shown before you publish a listing and on every booking.',
+    a: 'Go to Profile → Payments & payouts and set up payouts with Stripe. You need this before you can accept a booking. The price you set is paid to your Stripe account once you’ve handed the gear over in the app, and Stripe pays it out to your bank on Stripe’s payout schedule. What you’ll receive is shown before you publish a listing and on every booking.',
   },
-  // Owner commission entries, shared with the landing page FAQ.
+  // Owner fee entries, shared with the landing page FAQ.
   pricingFaq('commission'),
   pricingFaq('when-charged'),
   pricingFaq('become-partner'),

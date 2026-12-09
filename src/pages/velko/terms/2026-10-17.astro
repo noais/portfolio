@@ -1,20 +1,25 @@
 ---
-import VelkoDoc from '../../layouts/VelkoDoc.astro';
-import { foundingMigrationSummary, foundingApplicationsSummary, existingBookingSummary } from '../../data/velkoPricing';
-import { velkoOperator, complaintsBookUrl } from '../../data/velkoOperator';
+import VelkoDoc from '../../../layouts/VelkoDoc.astro';
+import { foundingMigrationSummary, foundingApplicationsSummary, existingBookingSummary } from '../../../data/velkoPricing';
+import { velkoOperator, complaintsBookUrl } from '../../../data/velkoOperator';
 
-// Coordinate app_config.terms_version with this revision before activating the new pricing model.
+// The Terms in force until 23 December 2026, kept unchanged at a stable URL.
+// The current version is src/pages/velko/terms/index.md.
 const lastUpdated = '17 October 2026';
 const email = velkoOperator.email;
 const mail = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <VelkoDoc
-  title="Velko — Terms of Service"
+  title="Velko — Terms of Service (version of 17 October 2026)"
   description="The terms for renting and lending water sports gear on Velko."
   heading="Terms of Service"
   lastUpdated={lastUpdated}
 >
+  <p class="doc-lead" style="border:1px solid rgba(214,247,107,0.35);border-radius:0.75rem;padding:1rem 1.25rem;">
+    <strong>Previous version.</strong> These Terms apply until 23 December 2026. From 24 December 2026,
+    the <a href="/velko/terms/">new Terms</a> apply.
+  </p>
   <p class="doc-lead">
     These terms are the agreement between you and Velko when you use the app to rent gear or
     lend it. They also set out what renters and owners agree with each other. Please read them;
