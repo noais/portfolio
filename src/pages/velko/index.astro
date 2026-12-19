@@ -37,31 +37,31 @@ const screens = [
     src: '/velko/screen-explore.webp',
     title: 'Browse what’s nearby',
     body: 'Gear from riders, schools and shops, with the day price up front.',
-    alt: 'Velko Explore feed with a Duotone Rebel SLS 9m kite at €50 a day and sport filters',
+    alt: 'Velko Explore feed with sport categories and a Freeride Kite 9m at €54 a day',
   },
   {
     src: '/velko/screen-map.webp',
     title: 'Search the coast',
     body: 'Price pins along the spots you ride, with a list view one tap away.',
-    alt: 'Velko map search with price pins around Aveiro and a Duotone Rebel SLS preview card',
+    alt: 'Velko map search with price pins along the Aveiro coast and a Search this area button',
   },
   {
     src: '/velko/screen-detail.webp',
     title: 'Know what you’re getting',
-    body: 'Sport-specific specs, condition and owner rating before you book.',
-    alt: 'Velko listing for a Duotone Rebel SLS 9m kite at €50 a day',
+    body: 'The key specs, condition, deposit and owner before you book.',
+    alt: 'Velko listing for a Mid Length 6′4″ surfboard in Barra at €39 a day, with length, volume, condition and the €200 deposit',
   },
   {
     src: '/velko/screen-dates.webp',
     title: 'Pick your days',
     body: 'Live availability and an honest total before checkout.',
-    alt: 'Velko availability calendar with 16 to 18 October selected and a Continue · €100 button',
+    alt: 'Velko availability calendar with 3 to 5 January selected, a €76 estimated total and the deposit hold shown separately',
   },
   {
-    src: '/velko/screen-explore2.webp',
-    title: 'Follow the water',
-    body: 'A map preview and editorial moments that keep the feed feeling like the beach.',
-    alt: 'Velko Explore map preview with prices and a “Find your gear. Follow the water.” card',
+    src: '/velko/screen-handover.webp',
+    title: 'Check the gear together',
+    body: 'Photos at pickup and return, time-stamped and kept with the rental.',
+    alt: 'Velko pickup check with photos of a surfboard’s bottom, rails and fins, and the deck still to take',
   },
 ];
 
@@ -258,10 +258,10 @@ const structuredData = {
     <div class="hero-visual" aria-hidden="true">
       <div class="phone-stack">
         <div class="phone phone--back">
-          <img src="/velko/screen-explore.webp" alt="" width="659" height="1434" loading="eager" />
+          <img src="/velko/screen-map.webp" alt="" width="660" height="1434" loading="eager" />
         </div>
         <div class="phone phone--front">
-          <img src="/velko/welcome.webp" alt="" width="659" height="1434" loading="eager" fetchpriority="high" />
+          <img src="/velko/screen-explore.webp" alt="" width="660" height="1434" loading="eager" fetchpriority="high" />
         </div>
       </div>
     </div>
@@ -314,9 +314,9 @@ const structuredData = {
       <div class="premise-phone">
         <img
           src="/velko/screen-detail.webp"
-          alt="Velko listing for a Duotone Rebel SLS 9m kite in Costa Nova at €50 a day, with condition, discipline and a Check availability button"
+          alt="Velko listing for a Mid Length 6′4″ surfboard in Barra at €39 a day, with length, volume, condition and a Check availability button"
           loading="lazy"
-          width="659"
+          width="660"
           height="1434"
         />
       </div>
@@ -336,7 +336,7 @@ const structuredData = {
     {screens.map((sc, i) => (
       <li class="gallery-item">
         <div class="gallery-phone">
-          <img src={sc.src} alt={sc.alt} width="659" height="1434" loading="lazy" />
+          <img src={sc.src} alt={sc.alt} width="660" height="1434" loading="lazy" />
         </div>
         <p class="gallery-step">{String(i + 1).padStart(2, '0')}</p>
         <h3 class="gallery-title">{sc.title}</h3>
